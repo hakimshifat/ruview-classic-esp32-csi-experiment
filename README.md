@@ -6,6 +6,18 @@ ESP32-C6. This experiment built a small custom classic ESP32 firmware that
 captures CSI from router ping replies, sends it over USB serial, and forwards
 ADR-018 frames to RuView on the same computer.
 
+## Capture pipeline
+
+```mermaid
+flowchart LR
+    Router["2.4 GHz router"] -->|Ping reply| ESP32["Classic ESP32 CSI firmware"]
+    ESP32 -->|USB serial| Bridge["Host bridge"]
+    Bridge -->|ADR-018 frames over UDP| RuView["Local RuView server"]
+    RuView --> Dashboard["Sensing dashboard"]
+```
+
+Check that the receiver lists an active node and its frame count increases before checking the sensing or pose views. [RESULTS.md](docs/RESULTS.md) records the observed rate and expected outputs.
+
 ## Result
 
 - RuView accepted live CSI frames from the original ESP32 at approximately 20
